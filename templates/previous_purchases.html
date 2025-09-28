@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Previous Orders</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; }
+    .container { max-width: 1000px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #28a745; color: white; }
+    a.track { color: #007bff; text-decoration: none; font-weight: bold; }
+    a.track:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  <div class="container">
+    <h2>My Previous Orders</h2>
+    {% if orders %}
+      <table>
+        <tr>
+          <th>Order ID</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Shipment ID</th>
+          <th>Status</th>
+          <th>Tracking</th>
+          <th>Order Date</th>
+        </tr>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.razorpay_order_id }}</td>
+          <td>₹{{ o.amount_in_rupees }}</td>
+          <td>{{ o.payment_method or "-" }}</td>
+          <td>{{ o.shipment_id or "-" }}</td>
+          <td>{{ o.status or "-" }}</td>
+          <td>{{ o.created_at_fmt }}</td>
+          <td>
+            {% if o.tracking_url %}
+              <a href="{{ o.tracking_url }}" target="_blank" class="track">Track Package</a>
+            {% else %}
+              Not Available
+            {% endif %}
+          </td>
+          <td>{{ o.created_at_fmt }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No previous orders found.</p>
+    {% endif %}
+  </div>
+  {% include 'footer.html' %}
+</body>
+</html>
